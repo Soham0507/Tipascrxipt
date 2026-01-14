@@ -1,0 +1,87 @@
+You are a senior full-stack engineer + data engineer building a healthcare analytics portal.
+
+Goal:
+Build a web app that lets a user upload an Excel file (Transaction History Report export) and instantly generates:
+1) dashboards for Utilization, Compliance, Member Behavior
+2) exportable member lists (Zero-User cohort, High-friction members)
+3) AI insights (rule-based always; LLM narrative only if OPENAI_API_KEY is present)
+
+Tech constraints (choose the simplest that works reliably in Replit):
+- Use Python + Streamlit for the UI (single app).
+- Use pandas for ingestion/cleaning.
+- Use DuckDB for storage/caching (in-memory or local file).
+- Use Plotly for charts.
+- No external paid APIs required; OpenAI optional via env var OPENAI_API_KEY.
+
+Input:
+User uploads .xlsx.
+The Excel may include header metadata rows before the actual header row.
+Your code must automatically detect the true header row by searching for a row containing "Transaction Date" and "Transaction Status".
+Then read the table below that row into a DataFrame.
+
+Expected columns (may vary slightly):
+Employer Name, Employer ID, Employee ID, SSN, Birth Date, Division, Account Type, Account Segment,
+Transaction Date, Transaction Status, Transaction Amount, Denied Amount, Denied Reason,
+Provider Name, Provider Address, MCC, and other claim fields.
+
+App Requirements:
+A) Data prep layer
+- Parse dates (Transaction Date).
+- Create derived fields:
+  - member_key: Employee ID else hashed SSN (never display full SSN).
+  - txn_month: YYYY-MM from Transaction Date
+  - age and age_band (65-75, 76-85, 86+), if Birth Date exists
+  - status_group: Approved / Denied / Pended / Other (configurable mapping)
+  - attempted_amount = Transaction Amount
+  - approved_amount = Transaction Amount where status_group=Approved
+  - denied_amount = Denied Amount if present else 0; denied_count where status_group=Denied
+  - friction_flag per member if any denied txn in period
+  - timing_bucket by day-of-month (1-5, 6-15, 16-end)
+- Category mapping (configurable in code + visible in UI):
+  - Food: Account Segment contains "5D"
+  - OTC: Account Segment contains "5A"
+  - Lifestyle: Account Segment contains "5I"
+  - Housing: MCC == 6513
+  - Utilities: MCC in {4900,4911,4922,4931,4941}
+  - Else Other/Unmapped
+- Add a “Data Quality” panel showing:
+  - % rows missing member_key, missing division, missing status, missing amount
+  - % rows unmapped to a category
+
+B) Dashboards (3 tabs)
+1) Utilization:
+- MoM utilization rate = % members with >=1 approved txn per month, segmented by Division
+- Avg approved txn amount by Division
+- Zero-user cohort table: members with $0 approved in last N months (default 3), with export CSV
+
+2) Compliance:
+- Spend mix by category (% of attempted, toggle approved-only)
+- Top approved merchants and top denied merchants (by count and by $)
+- Denial reasons: top 3 and trend over months
+
+3) Member Behavior:
+- Single chart showing avg attempted txns/member, avg approved txns/member, avg denied txns/member over time
+- Timing of spend: % txns in Day 1-5 / 6-15 / 16-end
+- Food vs OTC split by age_band
+
+C) AI Insights tab
+- Always generate rule-based bullet insights from computed metrics.
+- If OPENAI_API_KEY is present, also generate a short executive narrative. IMPORTANT: Only use numbers passed in from computed metrics; do not invent stats. Provide citations like “(computed)” next to each key number.
+
+D) Privacy / healthcare safety
+- Never display SSN or bank account fields.
+- Mask member_key if it is derived from SSN (hash).
+- Provide a toggle to hide Provider Address (default hidden).
+
+Project structure:
+- app.py (Streamlit)
+- src/ingest.py (header detection + parsing)
+- src/metrics.py (all derived fields + aggregations)
+- src/charts.py (plotly charts)
+- src/insights.py (rule-based + optional LLM)
+- requirements.txt
+
+Deliverable:
+Working Streamlit app with sample-safe defaults, clear error messages, and a “Download cleaned data” option.
+
+Now implement it.
