@@ -48,6 +48,8 @@ def parse_excel(uploaded_file) -> Tuple[pd.DataFrame, dict]:
         header_row = find_header_row(df_raw)
         metadata['header_row_detected'] = header_row
         
+        # Rewind the file pointer before second read
+        uploaded_file.seek(0)
         df = pd.read_excel(uploaded_file, header=header_row)
         df.columns = df.columns.str.strip()
         metadata['columns_found'] = list(df.columns)
