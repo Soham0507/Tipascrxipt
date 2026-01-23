@@ -25,12 +25,31 @@ COLOR_SEQUENCE = ['#32CD32', '#28a428', '#90EE90', '#228B22', '#006400', '#B9C2C
 def apply_brand_layout(fig: go.Figure) -> go.Figure:
     """Apply consistent branding to all charts."""
     fig.update_layout(
-        font_family="Work Sans, sans-serif",
-        title_font_size=16,
-        title_font_color=BRAND_COLORS['text'],
-        paper_bgcolor=BRAND_COLORS['background'],
-        plot_bgcolor='#F8F9FA',
-        colorway=COLOR_SEQUENCE
+        font_family="Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+        font_color="#1E293B",
+        title_font_size=14,
+        title_font_color="#1E293B",
+        title_font_weight=600,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(248,250,252,0.5)",
+        colorway=COLOR_SEQUENCE,
+        margin=dict(l=20, r=20, t=40, b=20),
+        legend=dict(
+            bgcolor="rgba(255,255,255,0.9)",
+            bordercolor="#E2E8F0",
+            borderwidth=1,
+            font=dict(size=11)
+        ),
+        xaxis=dict(
+            gridcolor="#E2E8F0",
+            linecolor="#E2E8F0",
+            tickfont=dict(size=11, color="#64748B")
+        ),
+        yaxis=dict(
+            gridcolor="#E2E8F0",
+            linecolor="#E2E8F0",
+            tickfont=dict(size=11, color="#64748B")
+        )
     )
     return fig
 

@@ -57,38 +57,67 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
     
-    * {
-        font-family: 'Work Sans', sans-serif !important;
+    :root {
+        --primary: #32CD32;
+        --primary-dark: #28a428;
+        --primary-light: #90EE90;
+        --accent: #B9C2CF;
+        --bg-primary: #FFFFFF;
+        --bg-secondary: #F8FAFC;
+        --bg-tertiary: #F1F5F9;
+        --text-primary: #1E293B;
+        --text-secondary: #64748B;
+        --border: #E2E8F0;
+        --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    }
+    
+    html, body, [class*="css"] {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
     
     .stApp {
-        background-color: #FFFFFF;
+        background-color: var(--bg-secondary);
+    }
+    
+    .main .block-container {
+        padding-top: 2rem;
+        max-width: 1200px;
     }
     
     h1, h2, h3, h4, h5, h6 {
-        font-family: 'Work Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-weight: 600 !important;
-        color: #000000 !important;
+        color: var(--text-primary) !important;
+        letter-spacing: -0.025em;
     }
     
+    p, span, label, div {
+        font-family: 'Inter', sans-serif;
+        color: var(--text-primary);
+    }
+    
+    /* Main Header */
     .main-header {
-        background: linear-gradient(135deg, #32CD32 0%, #28a428 100%);
-        padding: 1.5rem 2rem;
-        border-radius: 10px;
+        background: linear-gradient(135deg, #32CD32 0%, #22B822 50%, #1DA01D 100%);
+        padding: 1.75rem 2.5rem;
+        border-radius: 16px;
         margin-bottom: 2rem;
         color: white;
         display: flex;
         align-items: center;
         gap: 1.5rem;
+        box-shadow: 0 4px 20px rgba(50, 205, 50, 0.25);
     }
     
     .main-header .logo {
-        height: 50px;
+        height: 48px;
         background: white;
-        padding: 8px 12px;
-        border-radius: 8px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     }
     
     .main-header .header-text {
@@ -98,119 +127,334 @@ st.markdown("""
     .main-header h1 {
         color: white !important;
         margin: 0;
-        font-size: 2rem;
+        font-size: 1.75rem;
+        font-weight: 700 !important;
+        letter-spacing: -0.03em;
     }
     
     .main-header p {
-        color: rgba(255,255,255,0.9);
-        margin-top: 0.25rem;
-        font-size: 1rem;
+        color: rgba(255,255,255,0.95);
+        margin-top: 0.35rem;
+        font-size: 0.95rem;
+        font-weight: 400;
     }
     
+    /* Sidebar */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+        border-right: 1px solid var(--border);
+    }
+    
+    [data-testid="stSidebar"] > div:first-child {
+        padding-top: 1.5rem;
+    }
+    
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3 {
+        color: var(--text-primary) !important;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        margin-bottom: 1rem;
+    }
+    
+    /* Buttons */
     .stButton > button {
-        background-color: #32CD32 !important;
+        background: linear-gradient(135deg, #32CD32 0%, #28a428 100%) !important;
         color: white !important;
         border: none !important;
-        border-radius: 5px !important;
-        font-family: 'Work Sans', sans-serif !important;
+        border-radius: 10px !important;
+        font-family: 'Inter', sans-serif !important;
         font-weight: 500 !important;
-        padding: 0.5rem 1.5rem !important;
-        transition: all 0.3s ease !important;
+        font-size: 0.875rem !important;
+        padding: 0.625rem 1.5rem !important;
+        transition: all 0.2s ease !important;
+        box-shadow: 0 2px 4px rgba(50, 205, 50, 0.2) !important;
     }
     
     .stButton > button:hover {
-        background-color: #28a428 !important;
-        box-shadow: 0 4px 12px rgba(50, 205, 50, 0.3) !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 12px rgba(50, 205, 50, 0.35) !important;
     }
     
     .stDownloadButton > button {
-        background-color: #32CD32 !important;
+        background: linear-gradient(135deg, #32CD32 0%, #28a428 100%) !important;
         color: white !important;
         border: none !important;
-        border-radius: 5px !important;
-        font-family: 'Work Sans', sans-serif !important;
+        border-radius: 10px !important;
+        font-family: 'Inter', sans-serif !important;
+        font-weight: 500 !important;
+        font-size: 0.875rem !important;
+        box-shadow: 0 2px 4px rgba(50, 205, 50, 0.2) !important;
     }
     
     .stDownloadButton > button:hover {
-        background-color: #28a428 !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 12px rgba(50, 205, 50, 0.35) !important;
+    }
+    
+    /* Tabs */
+    .stTabs {
+        background: white;
+        padding: 0.5rem;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        margin-bottom: 1.5rem;
     }
     
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
+        gap: 4px;
+        background: var(--bg-tertiary);
+        padding: 4px;
+        border-radius: 10px;
     }
     
     .stTabs [data-baseweb="tab"] {
-        background-color: #F8F9FA;
-        border-radius: 5px;
-        padding: 10px 20px;
-        font-family: 'Work Sans', sans-serif !important;
+        background: transparent;
+        border-radius: 8px;
+        padding: 0.75rem 1.25rem;
+        font-family: 'Inter', sans-serif !important;
         font-weight: 500;
+        font-size: 0.875rem;
+        color: var(--text-secondary);
+        border: none;
+        transition: all 0.2s ease;
+    }
+    
+    .stTabs [data-baseweb="tab"]:hover {
+        color: var(--text-primary);
+        background: rgba(255,255,255,0.5);
     }
     
     .stTabs [aria-selected="true"] {
-        background-color: #32CD32 !important;
+        background: white !important;
+        color: var(--primary) !important;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        font-weight: 600;
+    }
+    
+    /* Metrics */
+    [data-testid="stMetric"] {
+        background: white;
+        padding: 1.25rem;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        transition: all 0.2s ease;
+    }
+    
+    [data-testid="stMetric"]:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-2px);
+    }
+    
+    [data-testid="stMetric"] label {
+        font-family: 'Inter', sans-serif !important;
+        font-weight: 500 !important;
+        font-size: 0.8rem !important;
+        color: var(--text-secondary) !important;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    
+    [data-testid="stMetric"] [data-testid="stMetricValue"] {
+        font-size: 1.75rem !important;
+        font-weight: 700 !important;
+        color: var(--text-primary) !important;
+    }
+    
+    /* Expanders */
+    .stExpander {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+    
+    .stExpander > div:first-child {
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+    }
+    
+    /* File Uploader */
+    [data-testid="stFileUploader"] {
+        background: white;
+        border-radius: 16px;
+        padding: 0.5rem;
+        box-shadow: var(--shadow);
+    }
+    
+    [data-testid="stFileUploader"] section {
+        border: 2px dashed var(--primary) !important;
+        border-radius: 12px !important;
+        background: linear-gradient(135deg, rgba(50,205,50,0.03) 0%, rgba(50,205,50,0.08) 100%) !important;
+        padding: 2rem !important;
+        transition: all 0.2s ease;
+    }
+    
+    [data-testid="stFileUploader"] section:hover {
+        border-color: var(--primary-dark) !important;
+        background: linear-gradient(135deg, rgba(50,205,50,0.05) 0%, rgba(50,205,50,0.12) 100%) !important;
+    }
+    
+    [data-testid="stFileUploader"] button {
+        background: var(--primary) !important;
         color: white !important;
-    }
-    
-    .stMetric {
-        background-color: #F8F9FA;
-        padding: 1rem;
-        border-radius: 8px;
-        border-left: 4px solid #32CD32;
-    }
-    
-    .stMetric label {
-        font-family: 'Work Sans', sans-serif !important;
+        border: none !important;
+        border-radius: 8px !important;
         font-weight: 500 !important;
     }
     
-    .stExpander {
-        border: 1px solid #B9C2CF;
-        border-radius: 8px;
-    }
-    
-    [data-testid="stSidebar"] {
-        background-color: #F8F9FA;
-    }
-    
-    [data-testid="stSidebar"] h1, 
-    [data-testid="stSidebar"] h2, 
-    [data-testid="stSidebar"] h3 {
-        color: #000000 !important;
-    }
-    
-    .stFileUploader {
-        border: 2px dashed #32CD32 !important;
-        border-radius: 10px !important;
-        padding: 1rem !important;
-    }
-    
-    div[data-testid="stFileUploader"] > section {
-        border: 2px dashed #32CD32;
-        border-radius: 10px;
-        background-color: #f8fff8;
-    }
-    
+    /* Data Frames */
     .stDataFrame {
-        border-radius: 8px;
+        background: white;
+        border-radius: 12px;
         overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
     }
     
+    /* Alerts */
     .stSuccess {
-        background-color: #d4edda;
-        border-left: 4px solid #32CD32;
+        background: linear-gradient(135deg, rgba(50,205,50,0.1) 0%, rgba(50,205,50,0.05) 100%);
+        border: 1px solid rgba(50,205,50,0.3);
+        border-left: 4px solid var(--primary);
+        border-radius: 10px;
+        color: #166534;
     }
     
     .stInfo {
-        border-left: 4px solid #B9C2CF;
+        background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(59,130,246,0.05) 100%);
+        border: 1px solid rgba(59,130,246,0.3);
+        border-left: 4px solid #3B82F6;
+        border-radius: 10px;
+        color: #1E40AF;
     }
     
+    .stWarning {
+        background: linear-gradient(135deg, rgba(245,158,11,0.1) 0%, rgba(245,158,11,0.05) 100%);
+        border: 1px solid rgba(245,158,11,0.3);
+        border-left: 4px solid #F59E0B;
+        border-radius: 10px;
+        color: #92400E;
+    }
+    
+    .stError {
+        background: linear-gradient(135deg, rgba(239,68,68,0.1) 0%, rgba(239,68,68,0.05) 100%);
+        border: 1px solid rgba(239,68,68,0.3);
+        border-left: 4px solid #EF4444;
+        border-radius: 10px;
+    }
+    
+    /* Divider */
+    hr {
+        border: none;
+        height: 1px;
+        background: var(--border);
+        margin: 2rem 0;
+    }
+    
+    /* Links */
     a {
-        color: #32CD32 !important;
+        color: var(--primary) !important;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s ease;
     }
     
     a:hover {
-        color: #28a428 !important;
+        color: var(--primary-dark) !important;
+    }
+    
+    /* Toggles and Sliders */
+    [data-testid="stSlider"] {
+        padding: 0.5rem 0;
+    }
+    
+    /* Card-like sections */
+    .dashboard-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+    }
+    
+    .dashboard-card h3 {
+        font-size: 1.1rem !important;
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--border);
+    }
+    
+    /* Charts container */
+    .stPlotlyChart {
+        background: white;
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border);
+    }
+    
+    /* Selectbox and inputs */
+    .stSelectbox > div > div {
+        background: white;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+    
+    .stTextInput > div > div {
+        background: white;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+    }
+    
+    /* Section headers */
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--bg-tertiary);
+    }
+    
+    .section-header h2 {
+        margin: 0;
+        font-size: 1.25rem !important;
+    }
+    
+    .section-header .icon {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1rem;
+    }
+    
+    /* Hide streamlit branding */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {visibility: hidden;}
+    
+    /* Subheader styling */
+    .stSubheader {
+        color: var(--text-primary) !important;
+        font-weight: 600 !important;
+        font-size: 1.1rem !important;
+        margin-top: 1.5rem !important;
+        margin-bottom: 1rem !important;
+    }
+    
+    /* Column gaps */
+    [data-testid="column"] {
+        padding: 0 0.5rem;
     }
 </style>
 """, unsafe_allow_html=True)
