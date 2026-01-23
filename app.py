@@ -719,9 +719,9 @@ if st.session_state.df is not None:
         
         st.divider()
         
-        has_openai_key = bool(os.environ.get('OPENAI_API_KEY'))
+        has_ai_integration = bool(os.environ.get('AI_INTEGRATIONS_OPENAI_API_KEY') and os.environ.get('AI_INTEGRATIONS_OPENAI_BASE_URL'))
         
-        if has_openai_key:
+        if has_ai_integration:
             st.subheader("Executive Narrative (AI-Generated)")
             
             if st.button("Generate Executive Narrative"):
@@ -732,7 +732,8 @@ if st.session_state.df is not None:
                     else:
                         st.warning("Could not generate narrative.")
         else:
-            st.info("Set OPENAI_API_KEY environment variable to enable AI-generated executive narratives.")
+            st.subheader("Executive Narrative (AI-Generated)")
+            st.info("AI integration is being configured. The executive narrative feature will be available shortly.")
         
         st.divider()
         st.subheader("Summary Metrics")

@@ -76,12 +76,13 @@ def generate_rule_based_insights(metrics: dict) -> List[str]:
 
 def generate_llm_narrative(metrics: dict) -> Optional[str]:
     """
-    Generate executive narrative using OpenAI if OPENAI_API_KEY is present.
+    Generate executive narrative using OpenAI via Replit AI Integrations.
     IMPORTANT: Only uses numbers from computed metrics - no invented stats.
     """
-    api_key = os.environ.get('OPENAI_API_KEY')
+    api_key = os.environ.get('AI_INTEGRATIONS_OPENAI_API_KEY')
+    base_url = os.environ.get('AI_INTEGRATIONS_OPENAI_BASE_URL')
     
-    if not api_key:
+    if not api_key or not base_url:
         return None
     
     if not metrics:
@@ -90,7 +91,7 @@ def generate_llm_narrative(metrics: dict) -> Optional[str]:
     try:
         from openai import OpenAI
         
-        client = OpenAI(api_key=api_key)
+        client = OpenAI(api_key=api_key, base_url=base_url)
         
         metrics_summary = f"""
         Computed Healthcare Analytics Metrics:
