@@ -6,6 +6,7 @@ Main entry point for the healthcare analytics dashboard.
 import streamlit as st
 import pandas as pd
 import os
+import base64
 
 from src.ingest import (
     parse_excel, 
@@ -74,23 +75,36 @@ st.markdown("""
     
     .main-header {
         background: linear-gradient(135deg, #32CD32 0%, #28a428 100%);
-        padding: 2rem;
+        padding: 1.5rem 2rem;
         border-radius: 10px;
         margin-bottom: 2rem;
         color: white;
-        text-align: center;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    
+    .main-header .logo {
+        height: 50px;
+        background: white;
+        padding: 8px 12px;
+        border-radius: 8px;
+    }
+    
+    .main-header .header-text {
+        flex: 1;
     }
     
     .main-header h1 {
         color: white !important;
         margin: 0;
-        font-size: 2.5rem;
+        font-size: 2rem;
     }
     
     .main-header p {
         color: rgba(255,255,255,0.9);
-        margin-top: 0.5rem;
-        font-size: 1.1rem;
+        margin-top: 0.25rem;
+        font-size: 1rem;
     }
     
     .stButton > button {
@@ -201,10 +215,23 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.markdown("""
+def get_logo_base64():
+    try:
+        with open("static/logo.png", "rb") as f:
+            return base64.b64encode(f.read()).decode()
+    except:
+        return None
+
+logo_b64 = get_logo_base64()
+logo_html = f'<img src="data:image/png;base64,{logo_b64}" alt="Tip a ScRxipt" class="logo">' if logo_b64 else ''
+
+st.markdown(f"""
 <div class="main-header">
-    <h1>Healthcare Analytics Portal</h1>
-    <p>Upload your Transaction History Report to generate insights and dashboards</p>
+    {logo_html}
+    <div class="header-text">
+        <h1>Healthcare Analytics Portal</h1>
+        <p>Upload your Transaction History Report to generate insights and dashboards</p>
+    </div>
 </div>
 """, unsafe_allow_html=True)
 
