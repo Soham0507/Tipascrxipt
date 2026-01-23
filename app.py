@@ -54,8 +54,159 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("Healthcare Analytics Portal")
-st.markdown("Upload your Transaction History Report to generate insights and dashboards.")
+st.markdown("""
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap');
+    
+    * {
+        font-family: 'Work Sans', sans-serif !important;
+    }
+    
+    .stApp {
+        background-color: #FFFFFF;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Work Sans', sans-serif !important;
+        font-weight: 600 !important;
+        color: #000000 !important;
+    }
+    
+    .main-header {
+        background: linear-gradient(135deg, #32CD32 0%, #28a428 100%);
+        padding: 2rem;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+    }
+    
+    .main-header h1 {
+        color: white !important;
+        margin: 0;
+        font-size: 2.5rem;
+    }
+    
+    .main-header p {
+        color: rgba(255,255,255,0.9);
+        margin-top: 0.5rem;
+        font-size: 1.1rem;
+    }
+    
+    .stButton > button {
+        background-color: #32CD32 !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 5px !important;
+        font-family: 'Work Sans', sans-serif !important;
+        font-weight: 500 !important;
+        padding: 0.5rem 1.5rem !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .stButton > button:hover {
+        background-color: #28a428 !important;
+        box-shadow: 0 4px 12px rgba(50, 205, 50, 0.3) !important;
+    }
+    
+    .stDownloadButton > button {
+        background-color: #32CD32 !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 5px !important;
+        font-family: 'Work Sans', sans-serif !important;
+    }
+    
+    .stDownloadButton > button:hover {
+        background-color: #28a428 !important;
+    }
+    
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        background-color: #F8F9FA;
+        border-radius: 5px;
+        padding: 10px 20px;
+        font-family: 'Work Sans', sans-serif !important;
+        font-weight: 500;
+    }
+    
+    .stTabs [aria-selected="true"] {
+        background-color: #32CD32 !important;
+        color: white !important;
+    }
+    
+    .stMetric {
+        background-color: #F8F9FA;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid #32CD32;
+    }
+    
+    .stMetric label {
+        font-family: 'Work Sans', sans-serif !important;
+        font-weight: 500 !important;
+    }
+    
+    .stExpander {
+        border: 1px solid #B9C2CF;
+        border-radius: 8px;
+    }
+    
+    [data-testid="stSidebar"] {
+        background-color: #F8F9FA;
+    }
+    
+    [data-testid="stSidebar"] h1, 
+    [data-testid="stSidebar"] h2, 
+    [data-testid="stSidebar"] h3 {
+        color: #000000 !important;
+    }
+    
+    .stFileUploader {
+        border: 2px dashed #32CD32 !important;
+        border-radius: 10px !important;
+        padding: 1rem !important;
+    }
+    
+    div[data-testid="stFileUploader"] > section {
+        border: 2px dashed #32CD32;
+        border-radius: 10px;
+        background-color: #f8fff8;
+    }
+    
+    .stDataFrame {
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .stSuccess {
+        background-color: #d4edda;
+        border-left: 4px solid #32CD32;
+    }
+    
+    .stInfo {
+        border-left: 4px solid #B9C2CF;
+    }
+    
+    a {
+        color: #32CD32 !important;
+    }
+    
+    a:hover {
+        color: #28a428 !important;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown("""
+<div class="main-header">
+    <h1>Healthcare Analytics Portal</h1>
+    <p>Upload your Transaction History Report to generate insights and dashboards</p>
+</div>
+""", unsafe_allow_html=True)
 
 if 'df' not in st.session_state:
     st.session_state.df = None

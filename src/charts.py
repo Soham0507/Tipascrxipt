@@ -8,6 +8,32 @@ import plotly.graph_objects as go
 import pandas as pd
 from typing import Optional
 
+BRAND_COLORS = {
+    'primary': '#32CD32',
+    'primary_dark': '#28a428',
+    'accent': '#B9C2CF',
+    'background': '#FFFFFF',
+    'text': '#000000',
+    'success': '#32CD32',
+    'danger': '#e74c3c',
+    'warning': '#f39c12'
+}
+
+COLOR_SEQUENCE = ['#32CD32', '#28a428', '#90EE90', '#228B22', '#006400', '#B9C2CF', '#808080']
+
+
+def apply_brand_layout(fig: go.Figure) -> go.Figure:
+    """Apply consistent branding to all charts."""
+    fig.update_layout(
+        font_family="Work Sans, sans-serif",
+        title_font_size=16,
+        title_font_color=BRAND_COLORS['text'],
+        paper_bgcolor=BRAND_COLORS['background'],
+        plot_bgcolor='#F8F9FA',
+        colorway=COLOR_SEQUENCE
+    )
+    return fig
+
 
 def create_utilization_chart(df: pd.DataFrame) -> Optional[go.Figure]:
     """Create MoM utilization rate chart segmented by Division."""
@@ -35,7 +61,7 @@ def create_utilization_chart(df: pd.DataFrame) -> Optional[go.Figure]:
         hovermode='x unified'
     )
     
-    return fig
+    return apply_brand_layout(fig)
 
 
 def create_avg_approved_chart(df: pd.DataFrame) -> Optional[go.Figure]:
@@ -53,13 +79,14 @@ def create_avg_approved_chart(df: pd.DataFrame) -> Optional[go.Figure]:
             'Division': 'Division',
             'avg_approved_amount': 'Avg Approved Amount ($)'
         },
-        color='Division'
+        color='Division',
+        color_discrete_sequence=COLOR_SEQUENCE
     )
     
     fig.update_traces(texttemplate='$%{text:.2f}', textposition='outside')
     fig.update_layout(showlegend=False)
     
-    return fig
+    return apply_brand_layout(fig)
 
 
 def create_spend_mix_chart(df: pd.DataFrame, approved_only: bool = False) -> Optional[go.Figure]:
@@ -74,18 +101,21 @@ def create_spend_mix_chart(df: pd.DataFrame, approved_only: bool = False) -> Opt
         values='total_amount',
         names='category',
         title=title,
-        hole=0.4
+        hole=0.4,
+        color_discrete_sequence=COLOR_SEQUENCE
     )
     
     fig.update_traces(textposition='inside', textinfo='percent+label')
     
-    return fig
+    return apply_brand_layout(fig)
 
 
 def create_top_merchants_chart(df: pd.DataFrame, status: str = 'Approved') -> Optional[go.Figure]:
     """Create top merchants bar chart."""
     if df.empty:
         return None
+    
+    color_scale = [[0, '#90EE90'], [0.5, '#32CD32'], [1, '#006400']] if status == 'Approved' else [[0, '#ffcccb'], [0.5, '#e74c3c'], [1, '#8B0000']]
     
     fig = px.bar(
         df,
@@ -99,13 +129,13 @@ def create_top_merchants_chart(df: pd.DataFrame, status: str = 'Approved') -> Op
         },
         text='total_amount',
         color='txn_count',
-        color_continuous_scale='Blues'
+        color_continuous_scale=color_scale
     )
     
     fig.update_traces(texttemplate='$%{text:.2f}', textposition='outside')
     fig.update_layout(yaxis={'categoryorder': 'total ascending'})
     
-    return fig
+    return apply_brand_layout(fig)
 
 
 def create_denial_reasons_chart(df: pd.DataFrame) -> Optional[go.Figure]:
@@ -127,13 +157,13 @@ def create_denial_reasons_chart(df: pd.DataFrame) -> Optional[go.Figure]:
         },
         text='count',
         color='total_amount',
-        color_continuous_scale='Reds'
+        color_continuous_scale=[[0, '#ffcccb'], [0.5, '#e74c3c'], [1, '#8B0000']]
     )
     
     fig.update_traces(textposition='outside')
     fig.update_layout(yaxis={'categoryorder': 'total ascending'})
     
-    return fig
+    return apply_brand_layout(fig)
 
 
 def create_denial_trend_chart(df: pd.DataFrame) -> Optional[go.Figure]:
@@ -152,12 +182,13 @@ def create_denial_trend_chart(df: pd.DataFrame) -> Optional[go.Figure]:
             'txn_month': 'Month',
             'count': 'Denial Count',
             'reason': 'Reason'
-        }
+        },
+        color_discrete_sequence=['#e74c3c', '#f39c12', '#B9C2CF']
     )
     
     fig.update_layout(hovermode='x unified')
     
-    return fig
+    return apply_brand_layout(fig)
 
 
 def create_member_behavior_chart(df: pd.DataFrame) -> Optional[go.Figure]:
@@ -172,7 +203,7 @@ def create_member_behavior_chart(df: pd.DataFrame) -> Optional[go.Figure]:
         y=df['avg_attempted'],
         mode='lines+markers',
         name='Avg Attempted',
-        line=dict(color='blue')
+        line=dict(color='#B9C2CF')
     ))
     
     fig.add_trace(go.Scatter(
@@ -180,7 +211,7 @@ def create_member_behavior_chart(df: pd.DataFrame) -> Optional[go.Figure]:
         y=df['avg_approved'],
         mode='lines+markers',
         name='Avg Approved',
-        line=dict(color='green')
+        line=dict(color='#32CD32')
     ))
     
     fig.add_trace(go.Scatter(
@@ -188,7 +219,7 @@ def create_member_behavior_chart(df: pd.DataFrame) -> Optional[go.Figure]:
         y=df['avg_denied'],
         mode='lines+markers',
         name='Avg Denied',
-        line=dict(color='red')
+        line=dict(color='#e74c3c')
     ))
     
     fig.update_layout(
@@ -199,7 +230,7 @@ def create_member_behavior_chart(df: pd.DataFrame) -> Optional[go.Figure]:
         legend=dict(orientation='h', yanchor='bottom', y=1.02, xanchor='right', x=1)
     )
     
-    return fig
+    return apply_brand_layout(fig)
 
 
 def create_timing_chart(df: pd.DataFrame) -> Optional[go.Figure]:
@@ -223,16 +254,16 @@ def create_timing_chart(df: pd.DataFrame) -> Optional[go.Figure]:
         },
         color='timing_bucket',
         color_discrete_map={
-            '1-5': '#2ecc71',
-            '6-15': '#3498db',
-            '16-end': '#9b59b6'
+            '1-5': '#32CD32',
+            '6-15': '#28a428',
+            '16-end': '#006400'
         }
     )
     
     fig.update_traces(texttemplate='%{text:.1f}%', textposition='outside')
     fig.update_layout(showlegend=False)
     
-    return fig
+    return apply_brand_layout(fig)
 
 
 def create_food_vs_otc_chart(df: pd.DataFrame) -> Optional[go.Figure]:
@@ -254,14 +285,14 @@ def create_food_vs_otc_chart(df: pd.DataFrame) -> Optional[go.Figure]:
         },
         text='total_amount',
         color_discrete_map={
-            'Food': '#e74c3c',
-            'OTC': '#3498db'
+            'Food': '#32CD32',
+            'OTC': '#B9C2CF'
         }
     )
     
     fig.update_traces(texttemplate='$%{text:.0f}', textposition='outside')
     
-    return fig
+    return apply_brand_layout(fig)
 
 
 def create_data_quality_chart(metrics: dict) -> Optional[go.Figure]:
@@ -285,7 +316,7 @@ def create_data_quality_chart(metrics: dict) -> Optional[go.Figure]:
         metrics.get('unmapped_category_pct', 0)
     ]
     
-    colors = ['#e74c3c' if v > 20 else '#f39c12' if v > 10 else '#2ecc71' for v in values]
+    colors = ['#e74c3c' if v > 20 else '#f39c12' if v > 10 else '#32CD32' for v in values]
     
     fig = go.Figure(go.Bar(
         x=values,
@@ -303,4 +334,4 @@ def create_data_quality_chart(metrics: dict) -> Optional[go.Figure]:
         xaxis=dict(range=[0, max(values) * 1.2 if max(values) > 0 else 10])
     )
     
-    return fig
+    return apply_brand_layout(fig)

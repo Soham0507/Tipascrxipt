@@ -54,7 +54,22 @@ streamlit run app.py --server.port 5000
 ## Environment Variables
 - `OPENAI_API_KEY` (optional): Enables AI-generated executive narratives
 
+## Branding
+The application uses custom branding inspired by Tip a ScRxipt:
+- **Primary Color**: #32CD32 (lime green)
+- **Accent Color**: #B9C2CF
+- **Font**: Work Sans
+- **Background**: White (#FFFFFF) with light gray secondary (#F8F9FA)
+- **Style**: Green gradient headers, green buttons, green accent borders
+
 ## Recent Changes
+- 2026-01-23: Updated UI branding to match Tip a ScRxipt style
+  - Added Work Sans font throughout the application
+  - Updated color scheme with lime green (#32CD32) primary color
+  - Green gradient header banner
+  - Styled buttons, tabs, and charts with brand colors
+  - Updated Plotly charts to use consistent green color palette
+
 - 2026-01-14: Initial implementation of healthcare analytics portal
   - Complete data ingestion with automatic header detection
   - DuckDB-powered metrics computation

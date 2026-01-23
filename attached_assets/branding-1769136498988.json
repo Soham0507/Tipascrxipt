@@ -1,0 +1,70 @@
+{
+  "colorScheme": "light",
+  "fonts": [
+    {
+      "family": "Work Sans",
+      "count": 33
+    },
+    {
+      "family": "sans-serif",
+      "count": 33
+    },
+    {
+      "family": "Arial",
+      "count": 1
+    }
+  ],
+  "colors": {
+    "primary": "#32CD32",
+    "accent": "#B9C2CF",
+    "background": "#FFFFFF",
+    "textPrimary": "#000000",
+    "link": "#B9C2CF"
+  },
+  "typography": {
+    "fontFamilies": {
+      "primary": "Work Sans",
+      "heading": "Work Sans"
+    },
+    "fontStacks": {
+      "body": [
+        "Work Sans",
+        "sans-serif"
+      ],
+      "heading": [
+        "Work Sans",
+        "sans-serif"
+      ],
+      "paragraph": [
+        "Work Sans",
+        "sans-serif"
+      ]
+    },
+    "fontSizes": {
+      "h1": "16px",
+      "h2": "16px",
+      "body": "16px"
+    }
+  },
+  "spacing": {
+    "baseUnit": 4,
+    "borderRadius": "5px"
+  },
+  "components": {},
+  "images": {
+    "logo": "https://tipascrxipt.com/static/media/logo.1ea4160c.png",
+    "favicon": "https://tipascrxipt.com/favicon.ico",
+    "ogImage": null
+  },
+  "__framework_hints": [],
+  "__llm_logo_reasoning": {
+    "selectedIndex": 0,
+    "reasoning": "Strong indicators: in header, no link (brand logos usually link to homepage, penalty), header location, visible, top-left position, highest logo on page, src contains logo, alt exactly matches brand name \"Tip a ScRxipt\", reasonable size. Score: 97 (clear winner by 97 points)",
+    "confidence": 0.9
+  },
+  "confidence": {
+    "buttons": 0,
+    "colors": 0,
+    "overall": 0
+  }
+}
