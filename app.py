@@ -96,7 +96,9 @@ st.markdown("""
     .main .block-container,
     [data-testid="stMainBlockContainer"] {
         padding-top: 0.6rem !important;
-        padding-bottom: 2rem;
+        padding-bottom: 2rem !important;
+        padding-left: 1.75rem !important;
+        padding-right: 1.75rem !important;
         max-width: 1280px;
     }
 
@@ -118,6 +120,16 @@ st.markdown("""
         top: 0.6rem;
         left: 0.6rem;
         z-index: 999999;
+    }
+    /* When the sidebar is collapsed, Streamlit shrinks its box to 0 width but
+       leaves stMain's own computed offset/width pinned to the expanded
+       layout — the main content never reclaims the freed space. Detect the
+       collapsed state (the header then holds the "expand" button instead of
+       the sidebar holding the "collapse" one) and pull main back to full
+       width ourselves. */
+    [data-testid="stHeader"]:has([data-testid="stExpandSidebarButton"]) ~ [data-testid="stMain"] {
+        margin-left: -230px !important;
+        width: calc(100% + 230px) !important;
     }
 
     /* ---------- Sidebar: narrower, tighter, light ---------- */
